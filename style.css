@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Press Start 2P', cursive;
+}
+
+body {
+  background: radial-gradient(circle at center, #2a2a3f, #1e1e2e);
+  color: #f5e0dc;
+  min-height: 100vh;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.bg::before,
+.bg::after {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.bg::before {
+  background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+  from { background-position: 0 0; }
+  to { background-position: 40px 40px; }
+}
+
+.bg::after {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255, 150, 255, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(150, 200, 255, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 150, 0.15) 0%, transparent 60%);
+  animation: floatGlow 10s ease-in-out infinite alternate;
+}
+
+@keyframes floatGlow {
+  from { transform: translateY(-10px); }
+  to { transform: translateY(10px); }
+}
+
+#header {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 4vmin;
+  color: #f9e2af;
+  text-shadow: 3px 3px 0px #f38ba8;
+  z-index: 999;
+}
+
+#mute {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 1rem 1.5rem;
+  font-size: 0.8rem;
+  background: #f38ba8;
+  color: #11111b;
+  border: 4px solid #fff;
+  border-bottom: 8px solid #eba0ac;
+  border-right: 6px solid #eba0ac;
+  cursor: pointer;
+  z-index: 999;
+}
+
+#turn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  font-size: 1rem;
+  color: #89b4fa;
+}
+
+.scorecard {
+  position: fixed;
+  left: 30px;
+  top: 260px;
+  width: 180px;
+  height: 180px;
+  background: #11111b;
+  border: 4px solid #f5e0dc;
+  box-shadow: 6px 6px 0px #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #a6e3a1;
+  z-index: 5;
+}
+
+.scorecard h3 {
+  margin-bottom: 15px;
+  color: #f9e2af;
+}
+
+.scorecard p {
+  margin: 5px 0;
+}
+
+main {
+  margin-top: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.container {
+  height: 60vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.box {
+  height: 60vmin;
+  width: 60vmin;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2vmin;
+}
+
+.btn {
+  height: 18vmin;
+  width: 18vmin;
+  background: #cba6f7;
+  border: 4px solid #fff;
+  border-bottom: 12px solid #8c5cdb;
+  border-right: 8px solid #8c5cdb;
+  font-size: 8vmin;
+  color: #11111b;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+.win {
+  background: #f9e2af !important;
+}
+
+#reset, #new_g, #mode {
+  padding: 1rem 1.5rem;
+  font-size: 0.8rem;
+  background: #f38ba8;
+  color: #11111b;
+  border: 4px solid #fff;
+  border-bottom: 8px solid #eba0ac;
+  border-right: 6px solid #eba0ac;
+  cursor: pointer;
+  margin: 0.5rem;
+}
+
+.msg-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100%;
+  background: rgba(17, 17, 27, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 2rem;
+  z-index: 100;
+}
+
+#msg {
+  color: #a6e3a1;
+  font-size: 6vmin;
+}
+
+.hide {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  #header {
+    position: static;
+    transform: none;
+    margin-top: 15px;
+    margin-bottom: 10px;
+    font-size: 6vmin;
+    text-align: center;
+  }
+  #mute {
+    top: 10px;
+    right: 10px;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.55rem;
+    z-index: 999;
+  }
+  main {
+    margin-top: 30px;
+  }
+  .container {
+    margin-top: 20px;
+    height: auto;
+  }
+  .box {
+    width: 85vw;
+    height: 85vw;
+    max-width: 300px;
+    max-height: 300px;
+  }
+  .btn {
+    width: 26vw;
+    height: 26vw;
+    max-width: 90px;
+    max-height: 90px;
+    font-size: 6vmin;
+  }
+  .scorecard {
+    position: static;
+    width: 150px;
+    height: auto;
+    margin: 25px auto 10px auto;
+    padding: 12px;
+    box-shadow: 4px 4px 0px #000;
+  }
+  #turn {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 4vmin;
+    text-align: center;
+  }
+}

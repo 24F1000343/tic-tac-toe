@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button id="mute">Mute 🔇</button>
+
+<div class="scorecard">
+    <h3>SCORE</h3>
+    <p>X : <span id="x-score">0</span></p>
+    <p>O : <span id="o-score">0</span></p>
+</div>
+
+<p id="turn"></p>
+
+<div class="msg-container hide ">
+    <p id="msg">Winner!</p>
+    <button id="new_g">New Game!</button>
+</div>
+
+<main>
+    <h1 id="header">Tic-Tac-Toe</h1>
+
+    <div class="container">
+        <div class="box">
+            <button class="btn"></button>
+            <button class="btn"></button>
+            <button class="btn"></button>
+            <button class="btn"></button>
+            <button class="btn"></button>
+            <button class="btn"></button>
+            <button class="btn"></button>
+            <button class="btn"></button>
+            <button class="btn"></button>
+        </div>
+    </div>
+
+    <button id="mode">AI Mode</button>
+    <button id="reset">Reset Game!</button>
+</main>
+
+<script src="app.js"></script>
+
+</body>
+</html>
